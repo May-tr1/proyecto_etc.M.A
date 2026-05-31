@@ -1,0 +1,354 @@
+/* ESTILOS GENERALES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f4f8;
+    color: #1e293b;
+    scroll-behavior: smooth;
+}
+
+/* ENCABEZADO Y LOGO */
+.header-principal {
+    background: #e0f2fe;
+    padding: 30px 20px;
+    border-bottom: 4px solid #0f172a;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.logo-institucion {
+    width: 90px;
+    height: auto;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+.titulos {
+    text-align: left;
+}
+
+.titulos h1 {
+    color: #0f172a;
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.titulos p {
+    color: #475569;
+    font-size: 1.2rem;
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+/* NAVEGACIÓN */
+.navegacion {
+    background: #0f172a;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navegacion a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.navegacion a:hover {
+    color: #38bdf8;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.seccion {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    margin-bottom: 40px;
+}
+
+.seccion h2 {
+    color: #0f172a;
+    border-bottom: 3px solid #cbd5e1;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 2rem;
+}
+
+/* CLASES DE TEXTO */
+.texto-historia {
+    font-size: 1.2rem; 
+    line-height: 1.6; 
+    text-align: justify; 
+    color: #334155;
+}
+
+.texto-instruccion {
+    text-align: center; 
+    margin-bottom: 30px; 
+    font-size: 1.2rem;
+    color: #475569;
+}
+
+/* CUADRADOS DE LAS MENCIONES */
+.grid-menciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.tarjeta-mencion {
+    aspect-ratio: 1 / 1;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.tarjeta-mencion:hover {
+    transform: scale(1.05);
+}
+
+.icono-mencion {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+.tarjeta-mencion h3 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.tarjeta-mencion p {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* COLORES DE LOS CUADRADOS */
+.mencion-contabilidad {
+    background-color: #d1fae5;
+    border: 5px solid #10b981;
+}
+.mencion-contabilidad h3 { color: #065f46; }
+.mencion-contabilidad p { color: #047857; }
+.btn-contabilidad { background: #10b981; color: white; }
+
+.mencion-telematica {
+    background-color: #dbeafe;
+    border: 5px solid #2563eb;
+}
+.mencion-telematica h3 { color: #1e40af; }
+.mencion-telematica p { color: #1d4ed8; }
+.btn-telematica { background: #2563eb; color: white; }
+
+.mencion-salud {
+    background-color: #ede9fe;
+    border: 5px solid #7c3aed;
+}
+.mencion-salud h3 { color: #5b21b6; }
+.mencion-salud p { color: #6d28d9; }
+.btn-salud { background: #7c3aed; color: white; }
+
+/* BOTONES */
+.btn-ver {
+    border: none;
+    padding: 15px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1rem;
+    width: 100%;
+    text-transform: uppercase;
+    transition: opacity 0.3s;
+}
+
+.btn-ver:hover {
+    opacity: 0.9;
+}
+
+.btn-cerrar {
+    display: block;
+    margin: 30px auto 0;
+    padding: 12px 30px;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(239, 68, 68, 0.3);
+}
+
+/* PANEL DE RESULTADOS */
+.oculto {
+    display: none;
+}
+
+#panel-resultados {
+    background: #ffffff;
+    padding: 40px;
+    border: 3px solid #94a3b8;
+    border-radius: 15px;
+    margin-top: 40px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+#titulo-mencion {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2rem;
+    color: #0f172a;
+}
+
+#intro-mencion {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #475569;
+    text-align: justify;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px dashed #cbd5e1;
+}
+
+.subtitulo-materias {
+    font-size: 1.4rem; 
+    color: #0f172a; 
+    margin-bottom: 20px;
+}
+
+.lista-materias {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.lista-materias li {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.05rem;
+    color: #1e293b;
+    border-left: 6px solid #0f172a;
+}
+
+/* CAMPO LABORAL */
+.grid-laboral {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.tarjeta-laboral {
+    background: #f8fafc;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border-top: 6px solid #cbd5e1;
+}
+
+.tarjeta-laboral h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+.tarjeta-laboral ul {
+    list-style: none;
+    text-align: left;
+}
+
+.tarjeta-laboral ul li {
+    padding: 10px 0;
+    font-size: 1.05rem;
+    color: #334155;
+    border-bottom: 1px dashed #cbd5e1;
+    position: relative;
+    padding-left: 30px;
+}
+
+.tarjeta-laboral ul li:last-child {
+    border-bottom: none;
+}
+
+.tarjeta-laboral ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.lab-contabilidad { border-top-color: #10b981; }
+.lab-contabilidad h3 { color: #065f46; }
+.lab-contabilidad ul li::before { color: #10b981; }
+
+.lab-telematica { border-top-color: #2563eb; }
+.lab-telematica h3 { color: #1e40af; }
+.lab-telematica ul li::before { color: #2563eb; }
+
+.lab-salud { border-top-color: #7c3aed; }
+.lab-salud h3 { color: #5b21b6; }
+.lab-salud ul li::before { color: #7c3aed; }
+
+/* FOOTER */
+footer {
+    background: #0f172a;
+    color: #ffffff;
+    text-align: center;
+    padding: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+@media (max-width: 600px) {
+    .tarjeta-mencion {
+        aspect-ratio: auto;
+        height: 350px;
+    }
+    .header-principal {
+        flex-direction: column;
+        text-align: center;
+    }
+    .titulos {
+        text-align: center;
+    }
+    .titulos h1 {
+        font-size: 2rem;
+    }
+}

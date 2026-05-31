@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oferta Académica | E.T.C. María Auxiliadora</title>
+    
+    <style>
+        /* ESTILOS GENERALES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+
+        /* ENCABEZADO Y LOGO */
+        .header-principal {
+            background: #e0f2fe;
+            padding: 30px 20px;
+            border-bottom: 4px solid #0f172a;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .logo-institucion {
+            width: 90px;
+            height: auto;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+            mix-blend-mode: multiply;
+        }
+
+        .titulos {
+            text-align: left;
+        }
+
+        .titulos h1 {
+            color: #0f172a;
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .titulos p {
+            color: #475569;
+            font-size: 1.2rem;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        /* NAVEGACIÓN */
+        .navegacion {
+            background: #0f172a;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navegacion a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .navegacion a:hover {
+            color: #38bdf8;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .contenedor {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .seccion {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .seccion h2 {
+            color: #0f172a;
+            border-bottom: 3px solid #cbd5e1;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .texto-historia {
+            font-size: 1.2rem; 
+            line-height: 1.6; 
+            text-align: justify; 
+            color: #334155;
+        }
+
+        .texto-instruccion {
+            text-align: center; 
+            margin-bottom: 30px; 
+            font-size: 1.2rem;
+            color: #475569;
+        }
+
+        /* CUADRADOS DE LAS MENCIONES */
+        .grid-menciones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .tarjeta-mencion {
+            aspect-ratio: 1 / 1;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            /* ANIMACIÓN: Transición suave para todos los cambios */
+            transition: all 0.3s ease; 
+        }
+
+        /* ANIMACIÓN: Efecto flotante al pasar el cursor */
+        .tarjeta-mencion:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .icono-mencion {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        .tarjeta-mencion h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .tarjeta-mencion p {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* COLORES DE LOS CUADRADOS */
+        .mencion-contabilidad {
+            background-color: #d1fae5;
+            border: 5px solid #10b981;
+        }
+        .mencion-contabilidad h3 { color: #065f46; }
+        .mencion-contabilidad p { color: #047857; }
+        .btn-contabilidad { background: #10b981; color: white; }
+
+        .mencion-telematica {
+            background-color: #dbeafe;
+            border: 5px solid #2563eb;
+        }
+        .mencion-telematica h3 { color: #1e40af; }
+        .mencion-telematica p { color: #1d4ed8; }
+        .btn-telematica { background: #2563eb; color: white; }
+
+        .mencion-salud {
+            background-color: #ede9fe;
+            border: 5px solid #7c3aed;
+        }
+        .mencion-salud h3 { color: #5b21b6; }
+        .mencion-salud p { color: #6d28d9; }
+        .btn-salud { background: #7c3aed; color: white; }
+
+        /* BOTONES */
+        .btn-ver {
+            border: none;
+            padding: 15px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            width: 100%;
+            text-transform: uppercase;
+            transition: opacity 0.3s;
+        }
+
+        .btn-ver:hover {
+            opacity: 0.9;
+        }
+
+        .btn-cerrar {
+            display: block;
+            margin: 30px auto 0;
+            padding: 12px 30px;
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 6px rgba(239, 68, 68, 0.3);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        .btn-cerrar:hover {
+            background-color: #dc2626;
+            transform: scale(1.05);
+        }
+
+        /* PANEL DE RESULTADOS */
+        .oculto {
+            display: none;
+        }
+
+        #panel-resultados {
+            background: #ffffff;
+            padding: 40px;
+            border: 3px solid #94a3b8;
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        #titulo-mencion {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            color: #0f172a;
+        }
+
+        #intro-mencion {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #475569;
+            text-align: justify;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #cbd5e1;
+        }
+
+        .subtitulo-materias {
+            font-size: 1.4rem; 
+            color: #0f172a; 
+            margin-bottom: 20px;
+        }
+
+        .lista-materias {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .lista-materias li {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.05rem;
+            color: #1e293b;
+            border-left: 6px solid #0f172a;
+        }
+
+        /* CAMPO LABORAL */
+        .grid-laboral {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .tarjeta-laboral {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-top: 6px solid #cbd5e1;
+            /* ANIMACIÓN: Transición suave */
+            transition: all 0.3s ease;
+        }
+
+        /* ANIMACIÓN: Efecto flotante al pasar el cursor en tarjetas laborales */
+        .tarjeta-laboral:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+
+        .tarjeta-laboral h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .tarjeta-laboral ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .tarjeta-laboral ul li {
+            padding: 10px 0;
+            font-size: 1.05rem;
+            color: #334155;
+            border-bottom: 1px dashed #cbd5e1;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .tarjeta-laboral ul li:last-child {
+            border-bottom: none;
+        }
+
+        .tarjeta-laboral ul li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .lab-contabilidad { border-top-color: #10b981; }
+        .lab-contabilidad h3 { color: #065f46; }
+        .lab-contabilidad ul li::before { color: #10b981; }
+
+        .lab-telematica { border-top-color: #2563eb; }
+        .lab-telematica h3 { color: #1e40af; }
+        .lab-telematica ul li::before { color: #2563eb; }
+
+        .lab-salud { border-top-color: #7c3aed; }
+        .lab-salud h3 { color: #5b21b6; }
+        .lab-salud ul li::before { color: #7c3aed; }
+
+        /* FOOTER */
+        footer {
+            background: #0f172a;
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .creditos-equipo {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            margin-top: 15px;
+            font-weight: normal;
+        }
+
+        .creditos-equipo span {
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        /* ADAPTACIÓN PARA CELULARES */
+        @media (max-width: 600px) {
+            .tarjeta-mencion {
+                aspect-ratio: auto;
+                height: 350px;
+            }
+            .header-principal {
+                flex-direction: column;
+                text-align: center;
+            }
+            .titulos {
+                text-align: center;
+            }
+            .titulos h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-principal">
+        <img src="logo.png" alt="Logo de la E.T.C. María Auxiliadora" class="logo-institucion">
+        <div class="titulos">
+            <h1>E.T.C. Colegio María Auxiliadora</h1>
+            <p>Portal Histórico y Oferta Académica</p>
+        </div>
+    </header>
+
+    <nav class="navegacion">
+        <a href="#historia">Historia</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#campo-laboral">Campo Laboral</a>
+    </nav>
+
+    <div class="contenedor">
+        <section id="historia" class="seccion">
+            <h2>Nuestra Historia</h2>
+            <div class="texto-historia">
+                <p>El Colegio “MARIA AUXILIADORA”, fue fundado el 17 de diciembre de 1927, por un grupo de religiosas pertenecientes a la Comunidad de Hijas de María Auxiliadora (Salesianas), durante 93 años grupos de hermanas religiosas pertenecientes a esta congregación han impartido educación integral a centenares de niñas y jóvenes.  Se han implementado los Niveles Educativos desde Pre-escolar hasta Educación Media Diversificada y Profesional.</p>
+
+                <p>De acuerdo a las necesidades y exigencias de cada época y a través de los años se han realizado los cambios necesarios para impartir una educación de calidad hacia los destinatarios privilegiados en los diferentes tiempos, es así como desde 1996 se  imparte el Nivel de Educación Media Técnica desde primer año hasta sexto año.</p>
+            </div>
+        </section>
+
+        <section id="especialidades" class="seccion">
+            <h2>Nuestras Especialidades</h2>
+            <p class="texto-instruccion">Haz clic en una mención para conocer su perfil y materias:</p>
+            
+            <div class="grid-menciones">
+                <div class="tarjeta-mencion mencion-contabilidad">
+                    <div class="icono-mencion">📊</div>
+                    <h3>Contabilidad</h3>
+                    <p>Gestión financiera y tributaria.</p>
+                    <button class="btn-ver btn-contabilidad" onclick="mostrarInformacion('contabilidad')">Ver Información</button>
+                </div>
+
+                <div class="tarjeta-mencion mencion-telematica">
+                    <div class="icono-mencion">💻</div>
+                    <h3>Telemática</h3>
+                    <p>Desarrollo de programas y redes.</p>
+                    <button class="btn-ver btn-telematica" onclick="mostrarInformacion('telematica')">Ver Información</button>
+                </div>
+
+                <div class="tarjeta-mencion mencion-salud">
+                    <div class="icono-mencion">🏥</div>
+                    <h3>Registro de Salud</h3>
+                    <p>Administración del sector de salud.</p>
+                    <button class="btn-ver btn-salud" onclick="mostrarInformacion('salud')">Ver Información</button>
+                </div>
+            </div>
+
+            <div id="panel-resultados" class="oculto">
+                <h3 id="titulo-mencion"></h3>
+                <p id="intro-mencion"></p>
+                <h4 class="subtitulo-materias">📚 Materias Especializadas:</h4>
+                <ul id="lista-materias" class="lista-materias"></ul>
+                <button class="btn-cerrar" onclick="cerrarPanel()">Cerrar Información</button>
+            </div>
+        </section>
+
+        <section id="campo-laboral" class="seccion">
+            <h2>Campo Laboral de Nuestros Egresados</h2>
+            <p class="texto-instruccion">Al egresar de nuestra institución, los técnicos medios están capacitados para ingresar inmediatamente al mercado laboral en áreas como:</p>
+            
+            <div class="grid-laboral">
+                <div class="tarjeta-laboral lab-contabilidad">
+                    <h3>📊 Contabilidad</h3>
+                    <ul>
+                        <li>Bancos e Instituciones Financieras.</li>
+                        <li>Firmas de contadores y auditoría.</li>
+                        <li>Departamentos de RRHH y Nómina.</li>
+                        <li>Instituciones Públicas y Aduanas.</li>
+                        <li>Emprendimientos y Libre Ejercicio.</li>
+                    </ul>
+                </div>
+
+                <div class="tarjeta-laboral lab-telematica">
+                    <h3>💻 Telemática</h3>
+                    <ul>
+                        <li>Empresas de Telecomunicaciones e Internet.</li>
+                        <li>Agencias de Desarrollo de Software y Web.</li>
+                        <li>Soporte Técnico en Empresas Públicas/Privadas.</li>
+                        <li>Administración de Redes y Servidores.</li>
+                        <li>Desarrollador y Programador Independiente.</li>
+                    </ul>
+                </div>
+
+                <div class="tarjeta-laboral lab-salud">
+                    <h3>🏥 Registro de Salud</h3>
+                    <ul>
+                        <li>Hospitales Públicos y Ambulatorios.</li>
+                        <li>Clínicas y Centros Médicos Privados.</li>
+                        <li>Ministerios de Salud y Entes Estatales.</li>
+                        <li>Compañías de Seguros de Vida y Salud.</li>
+                        <li>Departamentos de Epidemiología.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>4to de Telemática - Proyecto de desarrollo</p>
+        <p class="creditos-equipo">
+            <span>Equipo de Desarrollo:</span> Angel Rosales, Mayvi Monteverde, Iliane Villamizar y Aslhey Mora.
+        </p>
+    </footer>
+
+    <script>
+        const baseDeDatos = {
+            contabilidad: {
+                titulo: "📊 Mención: Contabilidad",
+                intro: "Forma profesionales con la capacidad de analizar, clasificar y registrar las operaciones contables y financieras de cualquier organización, garantizando el cumplimiento de las normativas legales, fiscales y administrativas.",
+                materias: ["Contabilidad general II Sistemas y procesos contables", "Fundamentos de Economia", "Legislacion laboral y mercantil", "Informática II", "Impuestos sobre la renta"]
+            },
+            telematica: {
+                titulo: "💻 Mención: Telemática",
+                intro: "Prepara técnicos medios expertos en el diseño, instalación y mantenimiento de redes de computadoras, así como en la lógica de programación y el desarrollo de páginas web y software para dar soluciones tecnológicas.",
+                materias: ["Algoritmica II", "Sistemas de informaciòn", "Mantenimiento Hardware", "Programación y Desarrollo Web II", "Informatica II"]
+            },
+            salud: {
+                titulo: "🏥 Mención: Registro y Estadística para la Salud",
+                intro: "Capacita en el manejo, organización, codificación y análisis de los registros médicos y estadísticas vitales. Estos profesionales son fundamentales para la administración y toma de decisiones en centros hospitalarios y ambulatorios.",
+                materias: ["Registro de Salud II", "Terminología Médica", "Estadistica Aplicada II", "Biologia y Anatomia"]
+            }
+        };
+
+        const coloresBorde = {
+            contabilidad: "#10b981", 
+            telematica: "#2563eb", 
+            salud: "#7c3aed" 
+        };
+
+        function mostrarInformacion(mencion) {
+            const panel = document.getElementById('panel-resultados');
+            const titulo = document.getElementById('titulo-mencion');
+            const intro = document.getElementById('intro-mencion');
+            const lista = document.getElementById('lista-materias');
+
+            lista.innerHTML = '';
+
+            const datos = baseDeDatos[mencion];
+
+            titulo.textContent = datos.titulo;
+            intro.textContent = datos.intro;
+            panel.style.borderColor = coloresBorde[mencion];
+
+            datos.materias.forEach(materia => {
+                const li = document.createElement('li');
+                li.textContent = materia;
+                li.style.borderLeftColor = coloresBorde[mencion]; 
+                lista.appendChild(li);
+            });
+
+            panel.classList.remove('oculto');
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function cerrarPanel() {
+            const panel = document.getElementById('panel-resultados');
+            const seccionEspecialidades = document.getElementById('especialidades');
+            panel.classList.add('oculto');
+            seccionEspecialidades.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+</html>
